@@ -66,6 +66,12 @@
   margin: 18px 0 10px;
   padding: 0;
 }
+#hall{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+#terrace{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:4%}
+#terrace .table svg{width:min(100%,240px);height:auto;aspect-ratio:144/62}
+.dance-area{justify-self:center;display:grid;place-items:center;gap:4px;width:88%;max-width:145px;padding:5px;border:1px solid #a39279;border-radius:4px;background:repeating-conic-gradient(#e7d8bd 0 25%,#dbc9aa 0 50%) 0 0/18px 18px;color:#493e36;font-size:.72rem}
+.dance-area b{padding:1px 8px;border-radius:2px;background:#4b4645;color:white}
+.dance-area span{background:#f5ead8;padding:0 3px}
 </style>
 </head>
 <body>
@@ -74,12 +80,12 @@
 <main class="layout">
 <figure class="map" aria-labelledby="map-title">
 <figcaption id="map-title" class="visually-hidden">Mapa de mesas de Viña Tintomare</figcaption>
-<div class="diorama" aria-label="Maqueta de Viña Tintomare con seis mesas, viñedo, terraza, salón, entrada, escalera, chimenea, cascada, mesa de piedra, cava y parrilla" aria-busy="true"><p class="model-loading" role="status">Cargando maqueta…</p><div class="model-labels"></div></div>
+<div class="diorama" aria-label="Maqueta de Viña Tintomare con cinco mesas interiores, los novios a la derecha, una mesa larga en la terraza y la pista con DJ a la izquierda, viñedo, terraza, salón, entrada, escalera, chimenea, cascada, mesa de piedra, cava y parrilla" aria-busy="true"><p class="model-loading" role="status">Cargando maqueta…</p><div class="model-labels"></div></div>
 <p class="model-unavailable" role="status" hidden>La vista 3D no está disponible. Te mostramos el plano 2D.</p>
 <div class="site" hidden>
 <div class="vines"><svg viewBox="0 0 500 53" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="vine-rows" width="28" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><path d="M0 7h28" stroke="#86916c" stroke-width="2"/><path d="M-2 7q4-5 8 0t8 0 7 0 9 0" fill="none" stroke="#6c8057" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 3 3 2"/><path d="M2 5h1m8 3h2m10-3h2" stroke="#d3d6a5" stroke-width="1.6" stroke-linecap="round"/></pattern></defs><path fill="url(#vine-rows)" d="M0 0h500v53H0z"/></svg><span class="eyebrow">Vista a la viña</span></div>
 <div class="venue">
-<section class="zone terrace" aria-labelledby="terrace-title"><h3 id="terrace-title">Terraza · Exterior</h3><div class="zone-floor"><div class="tables" id="terrace"></div><aside class="orientation terrace-ref" aria-label="Referencia exterior"><div class="anchor-item" data-landmark="parrilla"><svg viewBox="0 0 32 25" aria-hidden="true"><path class="iron" d="M3 3h24l2 7H1z"/><path class="fixture" d="M4 11h22v3H4zM2 18h28v5H2z"/><path class="detail" d="M8 11v3m4-3v3m4-3v3m4-3v3m4-3v3M4 20h24"/></svg><b>Parrilla</b><small>Barra de madera</small></div></aside></div></section>
+<section class="zone terrace" aria-labelledby="terrace-title"><h3 id="terrace-title">Terraza · Exterior</h3><div class="zone-floor"><div class="tables" id="terrace"><div class="dance-area"><b>DJ</b><span>Pista de baile</span></div></div><aside class="orientation terrace-ref" aria-label="Referencia exterior"><div class="anchor-item" data-landmark="parrilla"><svg viewBox="0 0 32 25" aria-hidden="true"><path class="iron" d="M3 3h24l2 7H1z"/><path class="fixture" d="M4 11h22v3H4zM2 18h28v5H2z"/><path class="detail" d="M8 11v3m4-3v3m4-3v3m4-3v3m4-3v3M4 20h24"/></svg><b>Parrilla</b><small>Barra de madera</small></div></aside></div></section>
 <div class="glass"><b>Ventanales</b></div>
 <section class="zone hall" aria-labelledby="hall-title"><h3 id="hall-title">Salón · Interior</h3><div class="zone-floor"><div class="stair-2d" data-feature="escalera" aria-label="Escalera, lado izquierdo del salón"><svg viewBox="0 0 44 56" aria-hidden="true"><rect x="7" y="3" width="30" height="50" rx="1" fill="#b6a48d" stroke="#716253"/><path d="M8 10h28M8 16h28M8 22h28M8 28h28M8 34h28M8 40h28M8 46h28" fill="none" stroke="#796b59"/><path d="M32 4v48" fill="none" stroke="#51574f" stroke-width="2"/><path d="M21 43V13m-5 6 5-6 5 6" stroke="#594d3e" stroke-width="1.6" fill="none"/></svg><span class="fixture-label">Escalera</span></div><div class="seating"><div class="tables" id="hall"></div><p class="fireplace" aria-label="Chimenea separada del muro"><span class="fixture-label">Chimenea</span></p></div><aside class="orientation hall-ref" aria-label="Referencias interiores"><div class="anchor-item" data-landmark="cava"><svg viewBox="0 0 30 25" aria-hidden="true"><rect class="iron" x="8" y="2" width="14" height="21" rx="1"/><path class="grille" d="M12 4v17m3-17v17m3-17v17M9 8h12M9 13h12M9 18h12"/></svg><b>Cava</b></div><div class="anchor-item" data-landmark="piedra"><svg viewBox="0 0 34 19" aria-hidden="true"><path class="stone-base" d="M3 4h28v10l-3 3H6l-3-3z"/><path class="stone-top" d="m3 4 4-3h20l4 3-4 5H7z"/><path class="flecks" d="m9 4 .2.2m3 2 .2.2m6-3 .2.2m6 2 .2.2m-4 .5 .2.2"/></svg><b>Mesa de piedra</b><small>No es de invitados</small></div></aside></div></section>
 </div>
@@ -110,7 +116,32 @@
 // Distribución final importada del archivo de invitados.
 const groups = [
   {
+    "name": "Benja (Benjamín) + Isi (Isidora)",
+    "table": 1,
+    "pending": false
+  },
+  {
     "name": "Leonor Carter + Mauricio Urquiza",
+    "table": 1,
+    "pending": false
+  },
+  {
+    "name": "Paz Valenzuela + Francoise Vivanco",
+    "table": 1,
+    "pending": false
+  },
+  {
+    "name": "Chiki (Sebastían Vivanco) + Cata O",
+    "table": 4,
+    "pending": false
+  },
+  {
+    "name": "Cami + JP (Jose Pablo)",
+    "table": 1,
+    "pending": false
+  },
+  {
+    "name": "Fran + Rodrigo",
     "table": 1,
     "pending": false
   },
@@ -150,109 +181,13 @@ const groups = [
     "pending": false
   },
   {
-    "name": "Jacinta Girardi + Chinco (Felipe González)",
-    "table": 5,
-    "pending": false
-  },
-  {
-    "name": "Tere Lihn + Leo Calcagni",
-    "table": 5,
-    "pending": false
-  },
-  {
-    "name": "Coni Kulikoff (Constanza) + Fito (Alfredo)",
-    "table": 6,
-    "pending": false
-  },
-  {
-    "name": "Maida Arteaga (Magdalena) + Cristian Aguirre",
-    "table": 6,
-    "pending": false
-  },
-  {
-    "name": "Flo Hernandez + Seba Flores",
-    "table": 6,
-    "pending": false
-  },
-
-  {
-    "name": "Sofi Kutscher",
-    "table": 6,
-    "pending": false
-  },
-  {
-    "name": "Flo Kutscher",
-    "table": 6,
-    "pending": false
-  },
-  {
-    "name": "Andrea Vasquez + Lete (Ignacio Letelier)",
-    "table": 6,
-    "pending": false
-  },
-  {
-    "name": "Gabi Atal (Gabriela)",
-    "table": 5,
-    "pending": false
-  },
-  {
-    "name": "Paz Valenzuela + Francoise Vivanco",
-    "table": 1,
-    "pending": false
-  },
-  {
-    "name": "Andres Vivanco",
-    "table": 1,
-    "pending": false
-  },
-  {
-    "name": "Chiki (Sebastían Vivanco) + Cata O",
-    "table": 1,
-    "pending": false
-  },
-  {
-    "name": "Cami + JP (Jose Pablo)",
-    "table": 1,
-    "pending": false
-  },
-  {
-    "name": "Benja (Benjamín) + Isi (Isidora)",
-    "table": 1,
-    "pending": false
-  },
-  {
-    "name": "Lucas Maruri + Vale Ramirez",
-    "table": 4,
-    "pending": false
-  },
-  {
-    "name": "Matias Muñoz",
-    "table": 4,
-    "pending": false
-  },
-  {
-    "name": "Pipe Muñoz + Cata D",
-    "table": 4,
-    "pending": false
-  },
-  {
-    "name": "Joaco Muñoz + Maca D",
-    "table": 4,
-    "pending": false
-  },
-  {
-    "name": "Carli V (Carlos Vivanco) + Monica",
-    "table": 3,
-    "pending": false
-  },
-  {
     "name": "Pame Silva + Sergio Valenzuela",
     "table": 3,
     "pending": false
   },
   {
     "name": "Yayo Valenzuela (Rosario) + Vicho (Vicente Villalobos)",
-    "table": 3,
+    "table": 4,
     "pending": false
   },
   {
@@ -267,37 +202,47 @@ const groups = [
   },
   {
     "name": "Berni Valenzuela (Bernardita)",
+    "table": 4,
+    "pending": false
+  },
+  {
+    "name": "Trini (Trinidad Valenzuela)",
+    "table": 4,
+    "pending": false
+  },
+  {
+    "name": "Andres Vivanco",
+    "table": 3,
+    "pending": false
+  },
+  {
+    "name": "Carli V (Carlos Vivanco) + Monica",
     "table": 3,
     "pending": false
   },
   {
     "name": "Tere Valenzuela",
-    "table": 5,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Angeles Valenzuela + Max Lavanderos",
-    "table": 5,
-    "pending": false
-  },
-  {
-    "name": "Trini (Trinidad Valenzuela)",
-    "table": 3,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Joaquin Valenzuela + Vale Ferreira",
-    "table": 5,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Abuela chela (Graciela)",
-    "table": 2,
+    "table": 3,
     "pending": false
   },
   {
     "name": "Gabriel Ramírez",
-    "table": 5,
+    "table": 4,
     "pending": false
   },
   {
@@ -310,31 +255,123 @@ const groups = [
     "table": 2,
     "pending": false
   },
-
+  {
+    "name": "Coni Kulikoff (Constanza) + Fito (Alfredo)",
+    "table": 5,
+    "pending": false
+  },
+  {
+    "name": "Maida Arteaga (Magdalena) + Cristian Aguirre",
+    "table": 5,
+    "pending": false
+  },
+  {
+    "name": "Flo Hernandez + Seba Flores",
+    "table": 5,
+    "pending": false
+  },
+  {
+    "name": "Sofi Kutscher",
+    "table": 5,
+    "pending": false
+  },
+  {
+    "name": "Flo Kutscher",
+    "table": 5,
+    "pending": false
+  },
+  {
+    "name": "Andrea Vasquez + Lete (Ignacio Letelier)",
+    "table": 5,
+    "pending": false
+  },
+  {
+    "name": "Lucas Maruri + Vale Ramirez",
+    "table": 6,
+    "pending": false
+  },
+  {
+    "name": "Matias Muñoz",
+    "table": 6,
+    "pending": false
+  },
+  {
+    "name": "Pipe Muñoz + Cata D",
+    "table": 6,
+    "pending": false
+  },
+  {
+    "name": "Joaco Muñoz + Maca D",
+    "table": 6,
+    "pending": false
+  },
   {
     "name": "Joaquin Benavente",
-    "table": 4,
+    "table": 6,
     "pending": false
   },
   {
     "name": "Alan Blanche",
-    "table": 4,
+    "table": 6,
     "pending": false
   },
   {
     "name": "Beltran Jofré + Sofi H",
-    "table": 4,
+    "table": 6,
     "pending": false
   },
   {
     "name": "Woki (Gabriel Walker) + Fran Villela",
-    "table": 4,
+    "table": 6,
+    "pending": false
+  },
+  {
+    "name": "Jacinta Girardi + Chinco (Felipe González)",
+    "table": 6,
+    "pending": false
+  },
+  {
+    "name": "Tere Lihn + Leo Calcagni",
+    "table": 6,
+    "pending": false
+  },
+  {
+    "name": "Gabi Atal (Gabriela)",
+    "table": 6,
     "pending": false
   }
 ];
 const tableMeta = [
-  {id:1,area:'Salón',seats:14}, {id:2,area:'Salón',seats:14}, {id:3,area:'Salón',seats:14},
-  {id:4,area:'Terraza',seats:14}, {id:5,area:'Terraza',seats:14}, {id:6,area:'Terraza',seats:14}
+  {
+    "id": 1,
+    "area": "Salón",
+    "seats": 12
+  },
+  {
+    "id": 2,
+    "area": "Salón",
+    "seats": 10
+  },
+  {
+    "id": 3,
+    "area": "Salón",
+    "seats": 10
+  },
+  {
+    "id": 4,
+    "area": "Salón",
+    "seats": 12
+  },
+  {
+    "id": 5,
+    "area": "Salón",
+    "seats": 10
+  },
+  {
+    "id": 6,
+    "area": "Terraza",
+    "seats": 18
+  }
 ];
 const $ = id => document.getElementById(id);
 const norm = str => str.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('es').trim().replace(/\s+/g,' ');
@@ -343,17 +380,19 @@ for (const {id,area,seats} of tableMeta) {
   const table = document.createElement('div');
   table.className = 'table'; table.id = `table-${id}`;
   table.setAttribute('role','img'); table.setAttribute('aria-label',`Mesa ${id}, ${area}`);
-  const side = (count,x) => Array.from({length:count}, (_,i) => chair(x,22+i*45/(count-1),8,6)).join('');
+  const extra = area === 'Terraza' ? 44 : 0;
+  const side = (count,x) => Array.from({length:count}, (_,i) => chair(x,22+i*(45+extra)/(count-1),8,6)).join('');
   const sides = side(Math.floor((seats-2)/2),11) + side(Math.ceil((seats-2)/2),51);
-  const horizontal = area === 'Terraza' || id === 2;
+  const horizontal = area === 'Terraza';
   if(horizontal)table.classList.add('table-horizontal');
-  const badge = `<g class="badge" transform="translate(${horizontal ? '86 8' : '58 12'})"><circle r="7" fill="#792d45" stroke="#fff8ed" stroke-width="1.1"/><path d="m-3 0 2 2 4-4" stroke="#fff8ed" stroke-width="1.25" stroke-linecap="round" fill="none"/></g>`;
+  const badge = `<g class="badge" transform="translate(${horizontal ? '132 8' : '58 12'})"><circle r="7" fill="#792d45" stroke="#fff8ed" stroke-width="1.1"/><path d="m-3 0 2 2 4-4" stroke="#fff8ed" stroke-width="1.25" stroke-linecap="round" fill="none"/></g>`;
   const labels = horizontal
-    ? `<text class="word" x="44" y="35" text-anchor="end">MESA</text><text class="num" x="50" y="37">${id}</text>`
+    ? `<text class="word" x="66" y="35" text-anchor="end">MESA</text><text class="num" x="72" y="37">${id}</text>`
     : `<text class="word" x="35" y="43" text-anchor="middle">MESA</text><text class="num" x="35" y="63" text-anchor="middle">${id}</text>`;
-  const geometry = `<rect class="rim" x="7" y="3" width="56" height="94" rx="8"/>${sides}${chair(30,7,10,6)}${chair(30,87,10,6)}<rect class="top" x="22" y="16" width="26" height="68" rx="4"/>`;
-  table.innerHTML = `<svg viewBox="${horizontal ? '0 0 100 62' : '0 0 70 100'}" aria-hidden="true"><g${horizontal ? ' transform="translate(100 -4) rotate(90)"' : ''}>${geometry}</g>${labels}${badge}</svg>`;
-  $(area === 'Salón' ? 'hall' : 'terrace').append(table);
+  const geometry = `<rect class="rim" x="7" y="3" width="56" height="${94+extra}" rx="8"/>${sides}${chair(30,7,10,6)}${chair(30,87+extra,10,6)}<rect class="top" x="22" y="16" width="26" height="${68+extra}" rx="4"/>`;
+  table.innerHTML = `<svg viewBox="${horizontal ? '0 0 144 62' : '0 0 70 100'}" aria-hidden="true"><g${horizontal ? ' transform="translate(144 -4) rotate(90)"' : ''}>${geometry}</g>${labels}${badge}</svg>`;
+  if(horizontal) $('terrace').append(table);
+  else $('hall').prepend(table);
 }
 // Variantes para buscar por nombre sin cambiar cómo figura cada invitado.
 const searchNames = {
@@ -379,7 +418,7 @@ function openTableRoster(id,trigger){
   const meta=tableMeta.find(t=>t.id===id);if(!meta||roster.open)return;
   const members=allGuests.filter(g=>g.table===id).sort((a,b)=>byName.compare(a.name,b.name)||byName.compare(a.group,b.group));
   rosterTrigger=trigger;
-  $('roster-title').textContent=`Mesa ${id} · ${meta.area}`;
+  $('roster-title').textContent=`Mesa ${id}${id===1?" · Novios":""} · ${meta.area}`;
   $('roster-names').replaceChildren(...members.map(g=>{
     const row=document.createElement('li');row.textContent=g.name;
     if(members.some(other=>other!==g&&other.key===g.key)&&g.group!==g.name){const context=document.createElement('small');context.textContent=g.group;row.append(context);}
@@ -732,37 +771,48 @@ for(const [x,y,z,s] of [[8.72,2.12,6.52,1.13],[7.88,1.64,6.60,.78],[9.50,1.74,6.
 const shrubs=[];for(const [x,z] of [[-11.18,6.7],[-11.15,5.83],[11.84,5.49]])for(let i=0;i<4;i++)shrubs.push([x+rand()*.7-.35,.18+rand()*.11,z+rand()*.56-.28,.20+rand()*.23,.21+rand()*.12,.19+rand()*.19,pick(foliage),rand()*6.28]);
 instanced(shrubs,leafGeo);
 const states=new Map(), annotations=[];
-const nameAnchors=[[0,-10.3,.40,'Viñedo'],[-10.15,-5.23,1.13,'Terraza'],[-10.1,1.37,1.04,'Salón'],[4.55,9.72,.36,'Entrada'],[0,3.35,2.27,'Chimenea'],[11.35,-4.11,2.12,'Parrilla'],[11.43,-2.17,1.85,'Cava'],[11.12,1.12,1.53,'Mesa de piedra'],[-9.98,6.40,1.61,'Cascada'],[-10.22,.60,2.15,'Escalera']];
-for(const [x,z,y,name] of nameAnchors){const el=document.createElement('span');el.className='model-zone';if(!['Salón','Terraza','Viñedo','Entrada'].includes(name))el.classList.add('is-landmark');el.textContent=name;if(name==='Mesa de piedra')el.title='Referencia fija · No es una mesa de invitados';layer.append(el);annotations.push({el,p:new T.Vector3(x,y,z)});}
-const tableCoords=[[-7.10,.65,Math.PI/2],[0,.70,0],[7.1,.65,Math.PI/2],[-7.1,-4.98,0],[0,-4.98,0],[6.85,-4.98,0]];
+for(let row=0;row<3;row++)for(let col=0;col<7;col++){
+ box(-7.25+col*.66,.154,-5.47+row*.65,.65,.035,.64,(row+col)%2?'#cab798':'#ebdcc2');
+}
+box(-5.27,.54,-6.27,2.32,.77,.57,'#504b49');
+for(const x of [-6.9,-3.65])box(x,.67,-6.24,.45,1.06,.43,'#393c3b');
+const nameAnchors=[[-5.27,-5.18,1.32,'DJ · Pista de baile'],[0,-10.3,.40,'Viñedo'],[-10.15,-5.23,1.13,'Terraza'],[-10.1,1.37,1.04,'Salón'],[4.55,9.72,.36,'Entrada'],[0,3.35,2.27,'Chimenea'],[11.35,-4.11,2.12,'Parrilla'],[11.43,-2.17,1.85,'Cava'],[11.12,1.12,1.53,'Mesa de piedra'],[-9.98,6.40,1.61,'Cascada'],[-10.22,.60,2.15,'Escalera']];
+for(const [x,z,y,name] of nameAnchors){const el=document.createElement('span');el.className='model-zone';if(!['Salón','Terraza','Viñedo','Entrada','DJ · Pista de baile'].includes(name))el.classList.add('is-landmark');el.textContent=name;if(name==='Mesa de piedra')el.title='Referencia fija · No es una mesa de invitados';layer.append(el);annotations.push({el,p:new T.Vector3(x,y,z)});}
+const tableCoords=[[7.1,.65],[3.55,.65],[0,.30],[-3.55,.65],[-7.1,.65],[4.5,-4.98]];
 for(const {id,seats,area} of tableMeta){
- const [x,z,rot]=tableCoords[id-1], group=new T.Group();group.position.set(x,id<4?.17:.135,z);group.rotation.y=rot;scene.add(group);
+ const [x,z]=tableCoords[id-1], group=new T.Group();
+ const outside=area==='Terraza';
+ group.position.set(x,outside ? .135 : .17,z);
+ group.rotation.y=outside ? 0 : Math.PI/2;
+ scene.add(group);
+ const pairs=(seats-2)/2;
+ const length=(pairs-1)*(outside ? 1.03 : .82)+.96;
+ const half=length/2;
  const linen=new T.MeshStandardMaterial({color:'#eee1c9',roughness:.95,flatShading:true});
  const wood='#9a7b5c',beech='#b09570';
- cast(0,0,5.90,2.48,.013,group);
- box(0,.69,0,4.9,.16,1.05,linen,group);
- box(0,.604,0,4.65,.09,.93,wood,group);
- for(const end of [-1,1])for(const side of [-1,1])box(end*2.16,.32,side*.36,.105,.57,.105,wood,group);
+ cast(0,0,length+1,2.48,.013,group);
+ box(0,.69,0,length,.16,1.05,linen,group);
+ box(0,.604,0,length-.25,.09,.93,wood,group);
+ for(const end of [-1,1])for(const side of [-1,1])box(end*(half-.29),.32,side*.36,.105,.57,.105,wood,group);
  function chair(x,z,angle){
   const c=new T.Group();c.position.set(x,0,z);c.rotation.y=angle;group.add(c);
   box(0,.29,0,.41,.085,.40,beech,c);
   box(0,.46,.17,.43,.25,.055,wood,c);
   for(const xx of [-.15,.15])for(const zz of [-.15,.15])box(xx,.14,zz,.044,.28,.044,wood,c);
  }
- const pairs=(seats-2)/2;
  for(let i=0;i<pairs;i++)for(const side of [-1,1]){
-  const cx=-1.98+i*3.96/(pairs-1);chair(cx,side*.77,side>0?0:Math.PI);
+  const cx=-half+.48+i*(length-.96)/(pairs-1);chair(cx,side*.77,side>0?0:Math.PI);
   mesh(circleGeo,mat('#fff5e1'),cx,.776,side*.34,.105,.024,.105,group);
  }
- chair(-2.69,0,-Math.PI/2);chair(2.69,0,Math.PI/2);
+ chair(-half-.24,0,-Math.PI/2);chair(half+.24,0,Math.PI/2);
  for(const dx of [-1.16,0,1.16]){
   mesh(circleGeo,mat('#997052'),dx,.81,0,.082,.09,.082,group);
   const sprig=mesh(leafGeo,mat('#7a855e'),dx,.916,0,.20,.128,.144,group);sprig.rotation.y=dx;
  }
  const badge=document.createElement('button');badge.type='button';badge.className='model-pin';badge.textContent=id;badge.setAttribute('aria-label',`Mesa ${id}, ${area}`);badge.setAttribute('aria-haspopup','dialog');badge.addEventListener('click',()=>openTableRoster(id,badge));layer.append(badge);
- const hit=box(0,.50,0,5.50,.65,1.83,'#eee1c9',group);hit.visible=false;hit.userData.table=id;
+ const hit=box(0,.50,0,length+.60,.65,1.83,'#eee1c9',group);hit.visible=false;hit.userData.table=id;
  const halo=new T.Mesh(new T.RingGeometry(.90,1,36),new T.MeshBasicMaterial({color:'#8b4155',side:T.DoubleSide,transparent:true,opacity:.80,depthWrite:false}));
- halo.rotation.x=-Math.PI/2;halo.scale.set(3.03,1.34,1);halo.position.y=.030;halo.visible=false;group.add(halo);
+ halo.rotation.x=-Math.PI/2;halo.scale.set(half+.58,1.34,1);halo.position.y=.030;halo.visible=false;group.add(halo);
  const p=new T.Vector3(x,1.36,z);
  states.set(id,{badge,linen,halo,p,hit});annotations.push({el:badge,p});
 }
