@@ -132,7 +132,7 @@ const groups = [
   },
   {
     "name": "Chiki (Sebastían Vivanco) + Cata O",
-    "table": 4,
+    "table": 5,
     "pending": false
   },
   {
@@ -187,7 +187,7 @@ const groups = [
   },
   {
     "name": "Yayo Valenzuela (Rosario) + Vicho (Vicente Villalobos)",
-    "table": 4,
+    "table": 5,
     "pending": false
   },
   {
@@ -202,12 +202,12 @@ const groups = [
   },
   {
     "name": "Berni Valenzuela (Bernardita)",
-    "table": 4,
+    "table": 5,
     "pending": false
   },
   {
     "name": "Trini (Trinidad Valenzuela)",
-    "table": 4,
+    "table": 5,
     "pending": false
   },
   {
@@ -222,17 +222,17 @@ const groups = [
   },
   {
     "name": "Tere Valenzuela",
-    "table": 4,
+    "table": 5,
     "pending": false
   },
   {
     "name": "Angeles Valenzuela + Max Lavanderos",
-    "table": 4,
+    "table": 5,
     "pending": false
   },
   {
     "name": "Joaquin Valenzuela + Vale Ferreira",
-    "table": 4,
+    "table": 5,
     "pending": false
   },
   {
@@ -242,7 +242,7 @@ const groups = [
   },
   {
     "name": "Gabriel Ramírez",
-    "table": 4,
+    "table": 5,
     "pending": false
   },
   {
@@ -257,87 +257,87 @@ const groups = [
   },
   {
     "name": "Coni Kulikoff (Constanza) + Fito (Alfredo)",
-    "table": 5,
+    "table": 6,
     "pending": false
   },
   {
     "name": "Maida Arteaga (Magdalena) + Cristian Aguirre",
-    "table": 5,
+    "table": 6,
     "pending": false
   },
   {
     "name": "Flo Hernandez + Seba Flores",
-    "table": 5,
+    "table": 6,
     "pending": false
   },
   {
     "name": "Sofi Kutscher",
-    "table": 5,
+    "table": 6,
     "pending": false
   },
   {
     "name": "Flo Kutscher",
-    "table": 5,
+    "table": 6,
     "pending": false
   },
   {
     "name": "Andrea Vasquez + Lete (Ignacio Letelier)",
-    "table": 5,
+    "table": 6,
     "pending": false
   },
   {
     "name": "Lucas Maruri + Vale Ramirez",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Matias Muñoz",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Pipe Muñoz + Cata D",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Joaco Muñoz + Maca D",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Joaquin Benavente",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Alan Blanche",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Beltran Jofré + Sofi H",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Woki (Gabriel Walker) + Fran Villela",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Jacinta Girardi + Chinco (Felipe González)",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Tere Lihn + Leo Calcagni",
-    "table": 6,
+    "table": 4,
     "pending": false
   },
   {
     "name": "Gabi Atal (Gabriela)",
-    "table": 6,
+    "table": 4,
     "pending": false
   }
 ];
@@ -359,18 +359,18 @@ const tableMeta = [
   },
   {
     "id": 4,
-    "area": "Salón",
-    "seats": 12
+    "area": "Terraza",
+    "seats": 18
   },
   {
     "id": 5,
     "area": "Salón",
-    "seats": 10
+    "seats": 12
   },
   {
     "id": 6,
-    "area": "Terraza",
-    "seats": 18
+    "area": "Salón",
+    "seats": 10
   }
 ];
 const $ = id => document.getElementById(id);
@@ -778,7 +778,7 @@ box(-7.57,.54,-6.27,2.32,.77,.57,'#504b49');
 for(const x of [-9.20,-5.95])box(x,.67,-6.24,.45,1.06,.43,'#393c3b');
 const nameAnchors=[[-7.57,-5.18,1.32,'DJ · Pista de baile'],[0,-10.3,.40,'Viñedo'],[8.4,-5.23,1.13,'Terraza'],[-10.1,1.37,1.04,'Salón'],[4.55,9.72,.36,'Entrada'],[0,3.35,2.27,'Chimenea'],[11.35,-4.11,2.12,'Parrilla'],[11.43,-2.17,1.85,'Cava'],[11.12,1.12,1.53,'Mesa de piedra'],[-9.98,6.40,1.61,'Cascada'],[-10.22,.60,2.15,'Escalera']];
 for(const [x,z,y,name] of nameAnchors){const el=document.createElement('span');el.className='model-zone';if(!['Salón','Terraza','Viñedo','Entrada','DJ · Pista de baile'].includes(name))el.classList.add('is-landmark');el.textContent=name;if(name==='Mesa de piedra')el.title='Referencia fija · No es una mesa de invitados';layer.append(el);annotations.push({el,p:new T.Vector3(x,y,z)});}
-const tableCoords=[[7.1,.65],[3.55,.65],[0,.30],[-3.55,.65],[-7.1,.65],[2.0,-4.98]];
+const tableCoords=[[7.1,.65],[3.55,.65],[0,.30],[2.0,-4.98],[-3.55,.65],[-7.1,.65]];
 for(const {id,seats,area} of tableMeta){
  const [x,z]=tableCoords[id-1], group=new T.Group();
  const outside=area==='Terraza';
