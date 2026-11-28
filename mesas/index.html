@@ -67,9 +67,9 @@
   padding: 0;
 }
 #hall{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
-#terrace{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:4%}
+#terrace{grid-template-columns:minmax(0,32fr) minmax(0,52fr) minmax(0,16fr);align-items:center;gap:0}
 #terrace .table svg{width:min(100%,240px);height:auto;aspect-ratio:144/62}
-.dance-area{justify-self:center;display:grid;place-items:center;gap:4px;width:88%;max-width:145px;padding:5px;border:1px solid #a39279;border-radius:4px;background:repeating-conic-gradient(#e7d8bd 0 25%,#dbc9aa 0 50%) 0 0/18px 18px;color:#493e36;font-size:.72rem}
+.dance-area{justify-self:start;display:grid;place-items:center;gap:4px;width:88%;max-width:145px;padding:5px;border:1px solid #a39279;border-radius:4px;background:repeating-conic-gradient(#e7d8bd 0 25%,#dbc9aa 0 50%) 0 0/18px 18px;color:#493e36;font-size:.72rem}
 .dance-area b{padding:1px 8px;border-radius:2px;background:#4b4645;color:white}
 .dance-area span{background:#f5ead8;padding:0 3px}
 </style>
@@ -772,13 +772,13 @@ const shrubs=[];for(const [x,z] of [[-11.18,6.7],[-11.15,5.83],[11.84,5.49]])for
 instanced(shrubs,leafGeo);
 const states=new Map(), annotations=[];
 for(let row=0;row<3;row++)for(let col=0;col<7;col++){
- box(-7.25+col*.66,.154,-5.47+row*.65,.65,.035,.64,(row+col)%2?'#cab798':'#ebdcc2');
+ box(-9.55+col*.66,.154,-5.47+row*.65,.65,.035,.64,(row+col)%2?'#cab798':'#ebdcc2');
 }
-box(-5.27,.54,-6.27,2.32,.77,.57,'#504b49');
-for(const x of [-6.9,-3.65])box(x,.67,-6.24,.45,1.06,.43,'#393c3b');
-const nameAnchors=[[-5.27,-5.18,1.32,'DJ · Pista de baile'],[0,-10.3,.40,'Viñedo'],[-10.15,-5.23,1.13,'Terraza'],[-10.1,1.37,1.04,'Salón'],[4.55,9.72,.36,'Entrada'],[0,3.35,2.27,'Chimenea'],[11.35,-4.11,2.12,'Parrilla'],[11.43,-2.17,1.85,'Cava'],[11.12,1.12,1.53,'Mesa de piedra'],[-9.98,6.40,1.61,'Cascada'],[-10.22,.60,2.15,'Escalera']];
+box(-7.57,.54,-6.27,2.32,.77,.57,'#504b49');
+for(const x of [-9.20,-5.95])box(x,.67,-6.24,.45,1.06,.43,'#393c3b');
+const nameAnchors=[[-7.57,-5.18,1.32,'DJ · Pista de baile'],[0,-10.3,.40,'Viñedo'],[8.4,-5.23,1.13,'Terraza'],[-10.1,1.37,1.04,'Salón'],[4.55,9.72,.36,'Entrada'],[0,3.35,2.27,'Chimenea'],[11.35,-4.11,2.12,'Parrilla'],[11.43,-2.17,1.85,'Cava'],[11.12,1.12,1.53,'Mesa de piedra'],[-9.98,6.40,1.61,'Cascada'],[-10.22,.60,2.15,'Escalera']];
 for(const [x,z,y,name] of nameAnchors){const el=document.createElement('span');el.className='model-zone';if(!['Salón','Terraza','Viñedo','Entrada','DJ · Pista de baile'].includes(name))el.classList.add('is-landmark');el.textContent=name;if(name==='Mesa de piedra')el.title='Referencia fija · No es una mesa de invitados';layer.append(el);annotations.push({el,p:new T.Vector3(x,y,z)});}
-const tableCoords=[[7.1,.65],[3.55,.65],[0,.30],[-3.55,.65],[-7.1,.65],[4.5,-4.98]];
+const tableCoords=[[7.1,.65],[3.55,.65],[0,.30],[-3.55,.65],[-7.1,.65],[2.0,-4.98]];
 for(const {id,seats,area} of tableMeta){
  const [x,z]=tableCoords[id-1], group=new T.Group();
  const outside=area==='Terraza';
