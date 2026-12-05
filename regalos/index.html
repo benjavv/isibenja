@@ -402,6 +402,23 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
  #banquet-ribbon-wedding-v1 .gift-carousel { min-height:350px; }
  #banquet-ribbon-wedding-v1 .gift-carousel-view { flex-shrink:0; }
 }
+/* Size the gift picker to its cards, with scrolling on short screens. */
+#banquet-ribbon-wedding-v1 .gift-dialog:has(.gift-carousel-view:not([hidden])) {
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+}
+#banquet-ribbon-wedding-v1 .gift-dialog-inner:has(.gift-carousel-view:not([hidden])) {
+  height: auto;
+  max-height: calc(100dvh - 36px);
+  padding-block: 18px 14px;
+}
+#banquet-ribbon-wedding-v1 .gift-carousel-view,
+#banquet-ribbon-wedding-v1 .gift-carousel {
+  flex: none;
+  min-height: 0;
+}
+#banquet-ribbon-wedding-v1 .gift-viewport,
+#banquet-ribbon-wedding-v1 .gift-track { height: auto; }
 @media(prefers-reduced-motion:reduce) {
  *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
  #banquet-ribbon-wedding-v1 .gift-slide.is-drawing .gift-illustration [data-gift-stroke] { stroke-dashoffset:0; }
