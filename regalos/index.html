@@ -370,12 +370,10 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
   #banquet-ribbon-wedding-v1 .rsvp-textarea { min-height: 66px; resize: vertical; }
 
 #banquet-ribbon-wedding-v1 .gift-back {
-  min-height:48px;
+  min-height:44px;
   max-width:calc(100% - 52px);
-  margin-bottom:16px;
-  padding:8px 16px;
-  border:1px solid var(--ink);
-  border-radius:999px;
+  margin-bottom:4px;
+  padding:4px 0;
   font-size:15px;
 }
 #banquet-ribbon-wedding-v1 .gift-close { width:44px; height:44px; top:8px; right:10px; }
@@ -386,7 +384,7 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
 #banquet-ribbon-wedding-v1 .gift-message-status:empty { display:none; }
 #banquet-ribbon-wedding-v1 .gift-message-submit { margin-top:0; }
 #banquet-ribbon-wedding-v1 .gift-dialog-inner:has(.gift-success:not([hidden])) { padding-block:52px 22px; }
-#banquet-ribbon-wedding-v1 .gift-message-title { font-size:clamp(36px,5vw,50px); }
+#banquet-ribbon-wedding-v1 .gift-message-title { font-size:clamp(28px,4vw,38px); }
 #banquet-ribbon-wedding-v1 .abstract-action { min-height:44px; }
 #banquet-ribbon-wedding-v1 .abstract-action:hover:not(:disabled) { background:var(--ink); color:var(--paper); }
 #banquet-ribbon-wedding-v1 dialog.is-fallback-open { position:fixed; inset:0; z-index:100; margin:auto; box-shadow:0 0 0 100vmax rgba(34,42,130,.25); }
@@ -408,8 +406,21 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
  #banquet-ribbon-wedding-v1 .gift-controls { grid-template-columns:44px minmax(0,1fr) 44px; gap:4px; }
  #banquet-ribbon-wedding-v1 .gift-arrow { width:44px; height:44px; }
  #banquet-ribbon-wedding-v1 .gift-dots { gap:clamp(0px,1vw,6px); }
- #banquet-ribbon-wedding-v1 .gift-message-title { font-size:38px; }
- #banquet-ribbon-wedding-v1 .gift-message-experience { margin-bottom:22px; font-size:11px; }
+ #banquet-ribbon-wedding-v1 .gift-message-title { font-size:28px; }
+ #banquet-ribbon-wedding-v1 .gift-message-experience { margin:6px 0 14px; font-size:11px; }
+ #banquet-ribbon-wedding-v1 .gift-message-form { gap:12px; }
+ #banquet-ribbon-wedding-v1 .gift-dialog:has(.gift-message-view:not([hidden])) {
+   position:fixed;
+   top:calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) / 2);
+   bottom:auto;
+   margin-block:0;
+   transform:translateY(-50%);
+   max-height:calc(var(--visible-height, 100dvh) - 12px);
+ }
+ #banquet-ribbon-wedding-v1 .gift-dialog-inner:has(.gift-message-view:not([hidden])) {
+   max-height:calc(var(--visible-height, 100dvh) - 16px);
+   padding-block:8px 12px;
+ }
  #banquet-ribbon-wedding-v1 .gift-carousel { min-height:350px; }
  #banquet-ribbon-wedding-v1 .gift-carousel-view { flex-shrink:0; }
 }
@@ -550,7 +561,7 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
       </div>
       <div class="gift-message-view" hidden>
         <button class="gift-back" type="button">← Volver a las experiencias</button>
-        <h3 class="gift-message-title">Déjanos un mensaje antes de hacer tu aporte</h3>
+        <h3 class="gift-message-title" tabindex="-1">Déjanos un mensaje</h3>
         <p class="gift-message-experience">Experiencia elegida: <span class="gift-message-experience-value"></span></p>
         <form class="gift-message-form" id="gift-message-form" data-endpoint="https://script.google.com/macros/s/AKfycbwM1Dq6wO_3ns6nJ2e7mYZ_l6wJwtPvS2xsutd5b_R3Br4IamY5k_fs3if4vjlb31zS/exec" data-payment-url="https://link.mercadopago.cl/benjaeisi">
           <input type="hidden" name="requestId" value="">
@@ -679,7 +690,7 @@ window.weddingDialog = {
     carouselView.hidden = true;
     successView.hidden = true;
     messageView.hidden = false;
-    form.elements.nombre.focus();
+    messageView.querySelector('h3').focus({ preventScroll:true });
   };
 
   const showSlide = (nextIndex, announce = false) => {
@@ -761,9 +772,14 @@ window.weddingDialog = {
   };
   form.addEventListener('focusin', (event) => scheduleFocusedFieldVisibility(event.target));
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => {
+    const updateVisibleArea = () => {
+      dialog.style.setProperty('--visible-top', window.visualViewport.offsetTop + 'px');
+      dialog.style.setProperty('--visible-height', window.visualViewport.height + 'px');
       scheduleFocusedFieldVisibility(document.activeElement, 120);
-    });
+    };
+    updateVisibleArea();
+    window.visualViewport.addEventListener('resize', updateVisibleArea);
+    window.visualViewport.addEventListener('scroll', updateVisibleArea);
   }
 
   window.__weddingGiftCallback = (result) => {
