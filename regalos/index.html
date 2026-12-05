@@ -369,7 +369,15 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
   #banquet-ribbon-wedding-v1 .rsvp-textarea:focus { border-bottom-width: 2.5px; }
   #banquet-ribbon-wedding-v1 .rsvp-textarea { min-height: 66px; resize: vertical; }
 
-#banquet-ribbon-wedding-v1 .gift-back { min-height:44px; margin-bottom:16px; }
+#banquet-ribbon-wedding-v1 .gift-back {
+  min-height:48px;
+  max-width:calc(100% - 52px);
+  margin-bottom:16px;
+  padding:8px 16px;
+  border:1px solid var(--ink);
+  border-radius:999px;
+  font-size:15px;
+}
 #banquet-ribbon-wedding-v1 .gift-close { width:44px; height:44px; top:8px; right:10px; }
 #banquet-ribbon-wedding-v1 .gift-dialog-inner { padding-top:48px; }
 #banquet-ribbon-wedding-v1 .gift-swipe-hint { top:0; }
@@ -385,13 +393,13 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
 @media(max-width:700px) {
  .page-shell { padding:max(18px,env(safe-area-inset-top)) clamp(18px,6vw,32px) max(16px,env(safe-area-inset-bottom)); }
  .names { font-size:23px; }
- .gift-intro { grid-template-columns:1fr; align-content:center; gap:8px; padding:clamp(16px,3svh,28px) 0; }
- .intro-drawing { width:clamp(116px,21svh,196px); margin:auto; }
+ .gift-intro { grid-template-columns:1fr; align-content:center; gap:0; padding:clamp(10px,2svh,20px) 0; flex:0 0 auto; margin-block:auto clamp(8px,1.5svh,16px); }
+ .intro-drawing { width:min(70vw,30svh,280px); margin:0 auto -0.8svh; }
  .intro-copy { text-align:center; }
- .intro-copy h1 { font-size:clamp(40px,10vw,58px); }
- .intro-copy .intro-message { font-size:15px; margin:14px auto 0; max-width:34ch; }
- #banquet-ribbon-wedding-v1 .intro-copy .abstract-action { margin-top:20px; }
- .page-footer { font-size:10px; }
+ .intro-copy h1 { font-size:clamp(43px,min(14vw,7.8svh),68px); }
+ .intro-copy .intro-message { font-size:clamp(16px,4.4vw,18px); margin:clamp(16px,2.6svh,26px) auto 0; max-width:32ch; }
+ #banquet-ribbon-wedding-v1 .intro-copy .abstract-action { margin-top:clamp(18px,3svh,30px); font-size:15px; }
+ .page-footer { font-size:11px; margin-bottom:auto; }
  #banquet-ribbon-wedding-v1 .gift-dialog { width:calc(100vw - 28px); height:calc(100dvh - 36px); max-height:760px; border-radius:22px; }
  #banquet-ribbon-wedding-v1 .gift-dialog-inner { padding:46px clamp(14px,4vw,24px) 16px; }
  #banquet-ribbon-wedding-v1 .gift-illustration { height:clamp(108px,19dvh,154px); }
