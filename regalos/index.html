@@ -37,14 +37,12 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
 .page-shell { width:min(1180px,100%); margin:auto; padding:34px 54px 24px; min-height:100svh; display:flex; flex-direction:column; }
 .page-header { display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .names { margin:0; font-size:27px; font-style:italic; font-weight:400; letter-spacing:-.04em; }
-.eyebrow { margin:0; font:600 10px/1.5 Arial,sans-serif; letter-spacing:.21em; text-transform:uppercase; }
 .gift-intro { display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:center; flex:1; padding:68px 0 76px; }
 .intro-drawing { width:100%; max-width:440px; height:auto; overflow:visible; }
 .intro-drawing path { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .intro-copy h1 { margin:0; font-size:clamp(48px,5.5vw,76px); font-style:italic; font-weight:400; line-height:.98; letter-spacing:-.045em; }
 .intro-copy .intro-message { margin:26px 0 0; max-width:440px; font:400 17px/1.55 Arial,sans-serif; }
 .page-footer { display:flex; justify-content:space-between; gap:18px; border-top:1px solid var(--soft); padding:18px 0 0; font:400 11px/1.5 Arial,sans-serif; }
-.page-footer .signature { font:italic 20px/1 Georgia,serif; }
 #banquet-ribbon-wedding-v1 .gift-success .payment-note { font-size:12px; max-width:320px; }
   #banquet-ribbon-wedding-v1 .abstract-action {
     display: inline-flex;
@@ -376,7 +374,10 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
 #banquet-ribbon-wedding-v1 .gift-dialog-inner { padding-top:48px; }
 #banquet-ribbon-wedding-v1 .gift-swipe-hint { top:0; }
 #banquet-ribbon-wedding-v1 .gift-slide { padding-top:32px; }
-#banquet-ribbon-wedding-v1 .gift-message-view { padding-bottom:8px; }
+#banquet-ribbon-wedding-v1 .gift-message-view { margin:0 auto; flex:none; }
+#banquet-ribbon-wedding-v1 .gift-message-status:empty { display:none; }
+#banquet-ribbon-wedding-v1 .gift-message-submit { margin-top:0; }
+#banquet-ribbon-wedding-v1 .gift-dialog-inner:has(.gift-success:not([hidden])) { padding-block:52px 22px; }
 #banquet-ribbon-wedding-v1 .gift-message-title { font-size:clamp(36px,5vw,50px); }
 #banquet-ribbon-wedding-v1 .abstract-action { min-height:44px; }
 #banquet-ribbon-wedding-v1 .abstract-action:hover:not(:disabled) { background:var(--ink); color:var(--paper); }
@@ -384,7 +385,6 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
 @media(max-width:700px) {
  .page-shell { padding:max(18px,env(safe-area-inset-top)) clamp(18px,6vw,32px) max(16px,env(safe-area-inset-bottom)); }
  .names { font-size:23px; }
- .eyebrow { font-size:9px; letter-spacing:.16em; }
  .gift-intro { grid-template-columns:1fr; align-content:center; gap:8px; padding:clamp(16px,3svh,28px) 0; }
  .intro-drawing { width:clamp(116px,21svh,196px); margin:auto; }
  .intro-copy { text-align:center; }
@@ -405,12 +405,12 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
  #banquet-ribbon-wedding-v1 .gift-carousel { min-height:350px; }
  #banquet-ribbon-wedding-v1 .gift-carousel-view { flex-shrink:0; }
 }
-/* Size the gift picker to its cards, with scrolling on short screens. */
-#banquet-ribbon-wedding-v1 .gift-dialog:has(.gift-carousel-view:not([hidden])) {
+/* Keep each dialog view compact and scrollable on short screens. */
+#banquet-ribbon-wedding-v1 .gift-dialog {
   height: fit-content;
   max-height: calc(100dvh - 32px);
 }
-#banquet-ribbon-wedding-v1 .gift-dialog-inner:has(.gift-carousel-view:not([hidden])) {
+#banquet-ribbon-wedding-v1 .gift-dialog-inner {
   height: auto;
   max-height: calc(100dvh - 36px);
   padding-block: 18px 14px;
@@ -431,7 +431,7 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
 <body>
 <main id="banquet-ribbon-wedding-v1">
  <div class="page-shell">
-  <header class="page-header"><p class="names">Isi &amp; Benja</p><p class="eyebrow">Nuestra fiesta · Regalos</p></header>
+  <header class="page-header"><p class="names">Isi &amp; Benja</p></header>
   <section class="gift-intro" aria-labelledby="gift-title">
    <svg class="intro-drawing" viewBox="0 0 400 400" aria-hidden="true">
     <path d="M2 332 C45 335 55 313 77 307 C95 302 105 313 99 324 C92 337 63 320 82 302 C99 287 112 299 121 286"/>
@@ -448,7 +448,7 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
     <button class="abstract-action" id="gift-open" type="button">Ver experiencias <span aria-hidden="true" style="margin-left:16px">↗</span></button>
    </div>
   </section>
-  <footer class="page-footer"><span>Gracias por celebrar con nosotros.</span><span class="signature">Isi &amp; Benja</span></footer>
+  <footer class="page-footer"><span>Gracias por celebrar con nosotros.</span></footer>
  </div>
   <dialog class="gift-dialog" id="gift-dialog" aria-label="Experiencias y proyectos para aportar">
     <button class="gift-close" type="button" aria-label="Cerrar experiencias">×</button>
@@ -513,13 +513,12 @@ button:focus-visible,a:focus-visible { outline:2px solid #222a82; outline-offset
               <svg class="gift-illustration" viewBox="0 0 280 180" aria-hidden="true">
                 <path d="M44 37 Q44 32 50 32 L229 34 Q235 34 235 40 L234 126 Q234 131 228 131 L49 129 Q44 129 44 124 Z"/>
                 <path d="M52 40 L227 42 L226 122 L52 120 Z M83 131 L72 144 L91 142 M194 132 L207 146 L188 143"/>
-                <!-- Monica bailando con el pavo, el fez y los lentes de sol. -->
-                <path d="M87 120 Q92 113 102 109 L121 104 M155 104 Q169 106 178 111 L188 121 M121 105 Q138 119 154 106"/>
-                <path d="M114 92 Q109 83 105 82 C96 81 93 75 93 70 Q88 70 87 65 Q86 61 90 61 Q92 57 95 61 L100 67 C111 66 117 73 121 79 M161 79 Q168 67 178 70 L185 64 Q187 60 191 62 Q195 64 192 68 Q194 73 188 74 L183 79 Q180 88 169 88 L164 97"/>
-                <path d="M112 87 C113 72 125 65 140 65 C156 65 167 75 166 90 C166 102 156 109 140 109 C122 109 111 103 112 87 Z"/>
-                <path d="M127 67 L129 52 Q137 48 146 51 L150 66 Q140 69 127 67 Z M138 51 Q147 43 153 53 L155 60 M153 59 L156 63 L158 59"/>
-                <path d="M112 81 L119 83 M159 83 L165 80 M137 84 Q140 80 144 84"/>
-                <path style="fill:currentColor" d="M118 80 Q127 78 137 81 L135 88 Q133 93 126 92 Q119 91 118 85 Z M143 81 Q150 78 161 80 L158 87 Q156 92 149 92 Q144 91 143 85 Z"/>
+                <!-- Puerta del departamento, con el marco amarillo de la mirilla. -->
+                <path style="fill:#b59acb" d="M53 41 L226 43 L225 121 L53 119 Z"/>
+                <path d="M71 42 L70 119 M78 42 L77 119 M198 43 L197 120"/>
+                <path style="fill:#f2ca65;fill-rule:evenodd" d="M116 55 Q122 58 128 54 Q135 58 142 53 Q149 57 157 55 L162 59 Q159 67 163 74 Q159 82 163 90 L159 95 Q151 92 144 97 Q137 93 130 96 Q125 92 117 95 L113 90 Q117 82 113 75 Q117 68 113 60 Z M123 64 L153 64 L153 86 L123 86 Z"/>
+                <circle style="fill:currentColor" cx="138" cy="75" r="2.6"/>
+                <path d="M178 101 L185 101 L185 116 L178 116 Z M181 106 L171 106"/>
               </svg>
               <h4>TV <em>OLED</em></h4>
               <p class="gift-slide-copy">Para ver Friends por milésima vez</p>
